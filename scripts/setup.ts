@@ -43,17 +43,15 @@ function main() {
   }
   mkdirSync(keysDir, { recursive: true });
   mkdirSync(wellKnown, { recursive: true });
-  // Use the Node 22 binary path explicitly (from NVM)
-  const node22Path = '/Users/dryhen/.nvm/versions/node/v22.23.1/bin/node';
-  const rawOut = execFileSync(node22Path, [join(process.cwd(), 'scripts', 'gen-keypair.cjs')], {
+  const rawOut = execFileSync(process.execPath, [join(process.cwd(), 'scripts', 'gen-keypair.cjs')], {
     encoding: 'utf-8',
   });
   const raw = JSON.parse(rawOut) as RawKeyPair;
   const keypair = buildKeypairJson(SUBDOMAIN, raw);
   const didDoc = buildDidDocument(SUBDOMAIN, raw.publicKeyMultibase);
-  writeFileSync(keypairPath, JSON.stringify(keypair, null, 2));
-  writeFileSync(join(keysDir, 'did.json'), JSON.stringify(didDoc, null, 2));
-  writeFileSync(join(wellKnown, 'did.json'), JSON.stringify(didDoc, null, 2));
+  writeFileSync(keypairPath, JSON.stringify(keypair, null, 2) + '\n');
+  writeFileSync(join(keysDir, 'did.json'), JSON.stringify(didDoc, null, 2) + '\n');
+  writeFileSync(join(wellKnown, 'did.json'), JSON.stringify(didDoc, null, 2) + '\n');
   console.log(`Wrote keys/keypair.json (SECRET, gitignored), keys/did.json, hosting/.well-known/did.json for did:web:${SUBDOMAIN}`);
 }
 
