@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { appendVcAttachment } from '../src/pdf/appendAttachment.js';
 import { checkCarrier, digestHex, isPdf } from '../src/pdf/verifyCarrier.js';
-import { makeBasePdf } from './appendAttachment.test.js';
+import { makeBasePdf } from './helpers.js';
 
 async function makeGoodFile() {
   const base = await makeBasePdf();

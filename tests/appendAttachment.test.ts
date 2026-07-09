@@ -2,13 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { PDFDocument } from 'pdf-lib';
 import { appendVcAttachment, findLastStartXref } from '../src/pdf/appendAttachment.js';
 import { extractVcAttachment } from '../src/pdf/extractAttachment.js';
-
-export async function makeBasePdf(): Promise<Uint8Array> {
-  const doc = await PDFDocument.create();
-  const page = doc.addPage([600, 400]);
-  page.drawText('Hello base PDF', { x: 50, y: 350, size: 24 });
-  return doc.save({ useObjectStreams: false });
-}
+import { makeBasePdf } from './helpers.js';
 
 const SAMPLE_VC = {
   '@context': ['https://www.w3.org/ns/credentials/v2'],
