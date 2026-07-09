@@ -5,3 +5,4 @@ keys/issuance-counter.json
 samples/
 .env
 .superpowers/
+.DS_Store
