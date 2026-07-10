@@ -20,7 +20,9 @@ export default function App() {
   const parsed = certificateSchema.safeParse(form);
 
   const set = (k: keyof CertificateFormData) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm((f: CertificateFormData) => ({ ...f, [k]: e.target.value || undefined }));
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+  const setOpt = (k: keyof CertificateFormData) => (e: React.ChangeEvent<HTMLInputElement>) =>
+    setForm((f) => ({ ...f, [k]: e.target.value || undefined }));
 
   async function issue() {
     setBusy(true);
@@ -54,7 +56,7 @@ export default function App() {
         <label>Recipient name<input value={form.recipientName} onChange={set('recipientName')} /></label>
         <label>Course title<input value={form.courseTitle} onChange={set('courseTitle')} /></label>
         <label>Completion date<input type="date" value={form.completionDate} onChange={set('completionDate')} /></label>
-        <label>Award (optional)<input value={form.award ?? ''} onChange={set('award')} /></label>
+        <label>Award (optional)<input value={form.award ?? ''} onChange={setOpt('award')} /></label>
         <label>Organisation<input value={form.organisation} onChange={set('organisation')} /></label>
         <button disabled={!parsed.success || busy} onClick={issue}>
           {busy ? 'Signing…' : 'Issue verifiable PDF'}
