@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/credentials/v2",
+    "https://w3id.org/security/data-integrity/v2"
+  ],
+  "type": [
+    "VerifiableCredential",
+    "BitstringStatusListCredential"
+  ],
+  "issuer": "did:web:vpdf.hendrypoh.com",
+  "validFrom": "2026-07-10T00:10:36.124Z",
+  "credentialSubject": {
+    "id": "https://vpdf.hendrypoh.com/status/1.json#list",
+    "type": "BitstringStatusList",
+    "statusPurpose": "revocation",
+    "encodedList": "H4sIAAAAAAAAA-3BMQEAAADCoPVPbQwfoAAAAAAAAAAAAAAAAAAAAIC3AYbSVKsAQAAA"
+  },
+  "id": "https://vpdf.hendrypoh.com/status/1.json",
+  "proof": {
+    "type": "DataIntegrityProof",
+    "created": "2026-07-10T00:10:36Z",
+    "verificationMethod": "did:web:vpdf.hendrypoh.com#key-1",
+    "cryptosuite": "ecdsa-sd-2023",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "u2V0AhVhAz3-bTOnTModDpB5ljY-ofaDkDCc1xAGtrbLs1BaEzYhXrG1HxpxxYw2JSQkSlEuHMVZFKq4kgh8XpD7L5tphTVgjgCQCD6NkSVTB8JLF1LKEnjk6MmVTYOk7JOp7h7KJn3Pq3lFYIHRSxD24xPoMz1ER3nYjMEiic1WE_gAR2QJH1pUMsGbRhFhAh1osw-0xa8gcJA5QmhlT9wXiyQhTdoZ3Xdo2txMKTHiHVhNXSeuHQxOaEnfKvgPtFudeDoawEsK8oHd08xzDOlhAb2JQfaHbeELflqsUyZaP_ReXahYimNfTbdpzgsXiCkXRCArvnH900vpkUy6XCWrGlDVcsMi95sr7RZ9-J7AsGFhALwDtHFcfqBhfCLrZgTHUnWFwXqnSa7Ap8hdkLZPMybFKRgMg6T2PqOQ1KsUNi-rZMthxju3xPj3zurykccYnZVhAyxKRP77rGt1ImeQaostXSfg2-aD8BZqUquOnJilhDMUwRSpeuiTqlKf8_XGEEo7XdShhqTDj114AzEhBGVpBMYJnL2lzc3VlcmovdmFsaWRGcm9t"
+  }
+}
