@@ -63,7 +63,7 @@ async function main() {
   mkdirSync(join(process.cwd(), 'hosting', 'status'), { recursive: true });
   writeFileSync(
     join(process.cwd(), 'hosting', 'status', '1.json'),
-    JSON.stringify(result.signed, null, 2),
+    JSON.stringify(result.signed, null, 2) + '\n',
   );
   console.log('Wrote hosting/status/1.json');
 }

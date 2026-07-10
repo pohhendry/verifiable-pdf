@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import { createRequire } from 'module';
 import { loadKeypair } from '../server/services/signVC.js';
+import { STATUS_LIST_LENGTH } from './create-status-list.js';
 
 const _require = createRequire(import.meta.url);
 const { signW3C, credentialStatus } = _require('@trustvc/trustvc') as {
@@ -24,7 +25,7 @@ const { signW3C, credentialStatus } = _require('@trustvc/trustvc') as {
 async function main() {
   const index = Number(process.argv[2]);
   const restore = process.argv.includes('--restore');
-  if (!Number.isInteger(index) || index < 0) {
+  if (!Number.isInteger(index) || index < 0 || index >= STATUS_LIST_LENGTH) {
     console.error('Usage: npx tsx scripts/revoke.ts <statusListIndex> [--restore]');
     process.exit(1);
   }
@@ -45,7 +46,7 @@ async function main() {
   const keyPair = loadKeypair();
   const result = await signW3C(unsigned, keyPair, 'ecdsa-sd-2023');
   if (result.error || !result.signed) throw new Error(result.error ?? 'signing failed');
-  writeFileSync(path, JSON.stringify(result.signed, null, 2));
+  writeFileSync(path, JSON.stringify(result.signed, null, 2) + '\n');
   console.log(`Index ${index} ${restore ? 'restored' : 'REVOKED'}. Push hosting/ to publish.`);
 }
 
