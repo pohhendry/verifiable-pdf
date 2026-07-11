@@ -39,9 +39,10 @@ describe('tamper matrix (spec §4)', () => {
     expect(r.visualLayerIntact).toBe(true); // base untouched — this attack is caught by DOCUMENT_INTEGRITY
     if (process.env.RUN_E2E === '1') {
       const { createRequire } = await import('module');
-      const { verifyW3CSignature } = createRequire(import.meta.url)('@trustvc/trustvc');
-      const result = await verifyW3CSignature(r.vc);
-      expect(result.verified).toBe(false);
+      const { verifyDocument } = createRequire(import.meta.url)('@trustvc/trustvc');
+      const frags = (await verifyDocument(r.vc)) as Array<{ type: string; status: string }>;
+      const integrityValid = frags.some((f) => f.type === 'DOCUMENT_INTEGRITY' && f.status === 'VALID');
+      expect(integrityValid).toBe(false); // tampered credential must NOT verify
     }
   });
 });
