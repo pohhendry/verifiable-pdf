@@ -1,7 +1,7 @@
 name: Deploy hosting to GitHub Pages
 on:
   push:
-    branches: [main, verifiable-pdf-v1]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
