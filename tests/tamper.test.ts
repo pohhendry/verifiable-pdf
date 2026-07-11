@@ -45,4 +45,15 @@ describe('tamper matrix (spec §4)', () => {
       expect(integrityValid).toBe(false); // tampered credential must NOT verify
     }
   });
+
+  it('positive control — untampered certificate verifies all three fragment types (RUN_E2E=1 only)', async () => {
+    if (process.env.RUN_E2E !== '1') return;
+    const carrier = await checkCarrier(load('certificate.pdf'));
+    const { createRequire } = await import('module');
+    const { verifyDocument } = createRequire(import.meta.url)('@trustvc/trustvc');
+    const frags = (await verifyDocument(carrier.vc)) as Array<{ type: string; status: string }>;
+    for (const t of ['DOCUMENT_INTEGRITY', 'DOCUMENT_STATUS', 'ISSUER_IDENTITY']) {
+      expect(frags.some((f) => f.type === t && f.status === 'VALID')).toBe(true);
+    }
+  });
 });

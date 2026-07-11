@@ -1,10 +1,6 @@
 {
   "name": "verifiable-pdf",
   "version": "0.1.0",
-  "main": "index.js",
-  "directories": {
-    "doc": "docs"
-  },
   "scripts": {
     "test": "vitest",
     "typecheck": "tsc --noEmit",
