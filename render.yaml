@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: verifiable-pdf
+    runtime: node
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PRIVATE_KEY_JSON
+        sync: false
