@@ -9,7 +9,7 @@
       "id": "did:web:vpdf.hendrypoh.com#key-1",
       "type": "Multikey",
       "controller": "did:web:vpdf.hendrypoh.com",
-      "publicKeyMultibase": "zDnaeUpfNSKBCtnShwsePQRBKYAfFQmjMFfRpuXnXfRMDECRg"
+      "publicKeyMultibase": "zDnaem8NQivfyvN5d3kpKmT4WteRkkWyXDrFkWKEtbdUKJnWZ"
     }
   ],
   "authentication": [

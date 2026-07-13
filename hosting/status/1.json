@@ -8,7 +8,7 @@
     "BitstringStatusListCredential"
   ],
   "issuer": "did:web:vpdf.hendrypoh.com",
-  "validFrom": "2026-07-10T00:13:48.783Z",
+  "validFrom": "2026-07-13T07:11:01.922Z",
   "credentialSubject": {
     "id": "https://vpdf.hendrypoh.com/status/1.json#list",
     "type": "BitstringStatusList",
@@ -18,10 +18,10 @@
   "id": "https://vpdf.hendrypoh.com/status/1.json",
   "proof": {
     "type": "DataIntegrityProof",
-    "created": "2026-07-10T00:13:48Z",
+    "created": "2026-07-13T07:11:01Z",
     "verificationMethod": "did:web:vpdf.hendrypoh.com#key-1",
     "cryptosuite": "ecdsa-sd-2023",
     "proofPurpose": "assertionMethod",
-    "proofValue": "u2V0AhVhAUUqjk8CEJ7LIRPeVFWtARM73xzopKO8oZa6u9rIC-BBg7HUKymz8H2UqliB9feUQVP0sZP0QzRDjyb4Hrdw6cFgjgCQCGqUT8z6kAPcetbHHAgIdHHzAszu0ZViBTouIhU-LhdlYINzFFST_uvo--0POrGQkBSRzumKF4olrI1icfBPPzB77hFhAhi4FPtL5R0_hIK1Q1BPLkmvs-i-jNnuDxbbdJCN6U6e6i5yVJHe7HW7BceAgGjJEb5HYTHPsYFmHyPxr9-Ui1FhA6DmCgqT7LmRfe8HgkUn9AQGeNmm6weA92oyPU4qMyeLkcMHIVcJ0dqvqoQOUlZcGHbfbZeprxa2RPIVo37YhKlhAfndhlGcRj5FFGEi6-a3dLvO3p1BYg-QoxwTsHXKeESeAoCdxPVYouVIx3wBT2zqFKMYFdk0R642l1iPFf3Swo1hActjOvdHMOtixcNCsnTSSJBLw8EALH1YQqB7A5d5m6DERf2R_lXqReFCq9ZgednmkNcGUKA1UGUaXV1uLUoCZpoJnL2lzc3VlcmovdmFsaWRGcm9t"
+    "proofValue": "u2V0AhVhAbJ-oDg7SB4_m833tz06Y2nhYCCqGfDS_mjjs-P8J_FR00MhUL6wUPqSdBAHSAikEVkC5tgyiFhVt3bFC2B3wAlgjgCQDQ_ZZ_TtWRz0PUelffBiBKStCpNbzIvD4EEY39AdIq1NYIDqcjUkHTyqqgZq-QSt_DaQguNZCkimgW9FwbwiMA3rshFhAT9-W5wizC_uH7HxcoKgExO1g0sw4cXLe-1conq7gQKs6n5ArxSvE4SQWqYF-aDCC66sRRgwKsw2MhP0WorFTqFhAB2eDbMd6rCTZzk9fJqGyS1bG7EMY8DmtIyAXw-CKQ4yLhLOGOrlmpnikmG2ldsScDSks_VAg6KNHma7CiXwanlhAujiVP25arzjl8ZZ3Wkt5qCW0pajUDLZ7X3e0WQwAdpAgc6XbEr4OLeGctCOjlb-a8KenTrB1Z1b_HxOsqP6QwFhAXfRYuCF777HOdErlUy1-7HtO9KFjnEdhY7IHV5ls-nlREv1yq24s2DGTits1mIOH_mN0zb107-YcHnLsqzKwFYJnL2lzc3VlcmovdmFsaWRGcm9t"
   }
 }
