@@ -5,7 +5,8 @@
     "test": "vitest",
     "typecheck": "tsc --noEmit",
     "dev": "concurrently \"vite\" \"node --watch --import tsx/esm server/index.ts\"",
-    "build": "vite build"
+    "build": "vite build",
+    "start": "node --import tsx/esm server/index.ts"
   },
   "keywords": [],
   "author": "",
